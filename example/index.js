@@ -1,8 +1,8 @@
-import mapboxgl from 'mapbox-gl';
-import MapboxDraw from '@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw';
-import CutLineMode from 'mapbox-gl-draw-cut-line-mode';
+const mapboxgl = require('mapbox-gl');
+import MapboxDraw from '@mapbox/mapbox-gl-draw'
+const CutLineMode  = require('mapbox-gl-draw-cut-line-mode');
 
-mapboxgl.accessToken = '';
+mapboxgl.accessToken = 'pk.eyJ1IjoiZWZ0YXMiLCJhIjoiY2lucTZ5aG4yMDBldHdkbHlsMjQzdjZxMyJ9.cXYdfn3FPzAClmeQUDVQCg';
 var map = new mapboxgl.Map({
   container: 'map',
   style: 'mapbox://styles/mapbox/satellite-v9',
@@ -10,18 +10,22 @@ var map = new mapboxgl.Map({
   zoom: 13
 });
 
-var modes = MapboxDraw.modes;
-modes.cut_line = CutLineMode;
-
-window.draw = new MapboxDraw({
-  displayControlsDefault: false,
-  controls: {
-    line_string: true,
-  },
-  modes: modes
+const Draw = new MapboxDraw({
+  modes: Object.assign(MapboxDraw.modes, {
+    cut_line: CutLineMode
+  })
 });
 
-map.addControl(window.draw);
+
+// window.draw = new MapboxDraw({
+//   displayControlsDefault: false,
+//   controls: {
+//     line_string: true,
+//   },
+//   modes: modes
+// });
+
+map.addControl(Draw);
 
 map.on('load', function(){
   map.on('draw.create', handleEvent);
@@ -30,4 +34,10 @@ map.on('load', function(){
   function handleEvent(e) {
     console.log(e);
   }
+
+  const cutLine = document.getElementById('cutLine');
+  cutLine.onclick = function () {
+    console.log('click 1');
+    Draw.changeMode('cut_line');
+  };
 });
