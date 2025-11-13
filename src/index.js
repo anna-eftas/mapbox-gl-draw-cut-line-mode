@@ -4,7 +4,7 @@ import lineSplit from "@turf/line-split";
 
 const CutLineMode = {
   onSetup: function(opts) {
-    const state = {}
+    const state = {};
     return state;
   },
 
@@ -42,7 +42,7 @@ const CutLineMode = {
   },
 
   toDisplayFeatures: function(state, geojson, display) {
-    display(geojson);
+    return display(geojson);
   },
 
   onMouseMove: function(state, e) {
@@ -60,4 +60,4 @@ const CutLineMode = {
   }
 }
 
-export default CutLineMode
+export default CutLineMode;
